@@ -1,6 +1,6 @@
 # gaskin-robbins.net
 
-Andrew's personal homepage: a short introduction and links to public projects. Plain HTML, CSS, and an original inline SVG illustration. No JavaScript, tracking, external fonts, framework, or build step.
+Andrew's personal homepage: aerospace and systems engineering background, a century-old smart-home project, retro gaming interests, public projects, build notes, and a selected public résumé. Plain HTML, CSS, and an original inline SVG illustration. No JavaScript, tracking, external fonts, framework, or build step.
 
 ## Local development
 
@@ -22,10 +22,13 @@ The dependency-free check validates local links/assets, document landmarks, meta
 
 ## Edit
 
-- `public/index.html`: profile copy and project links. Keep biography factual; add a résumé only when Andrew supplies real details.
+- `public/index.html`: profile copy, project links, build notes, and selected professional experience. Biography comes from Andrew; professional history comes from his supplied résumé. Do not infer unlisted hardware, employers, project outcomes, or game preferences.
 - `public/styles.css`: responsive layout and reduced-motion behavior.
 - `public/_headers`: production security headers; `Cache-Control: no-transform` prevents Cloudflare from injecting analytics into responses.
 - `public/social-card.png`: social sharing image.
+- `public/andrew-gaskin-robbins-resume.pdf`: selected public résumé. The supplied attachment is not committed; street address, phone, email, clearance information, and mission-specific details are omitted from the public edition.
+
+The committed PDF is ready to serve. To edit and regenerate it, update `scripts/make_resume.py`; install the optional authoring dependency `reportlab==4.4.3` in a local virtual environment, then run `python3 scripts/make_resume.py`. This is not needed to run or deploy the website. Keep the résumé section and PDF consistent.
 
 ## Deployment
 
