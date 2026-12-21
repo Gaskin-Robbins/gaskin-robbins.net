@@ -24,7 +24,7 @@ The dependency-free check validates local links/assets, document landmarks, meta
 
 - `public/index.html`: profile copy and project links. Keep biography factual; add a résumé only when Andrew supplies real details.
 - `public/styles.css`: responsive layout and reduced-motion behavior.
-- `public/_headers`: production security headers.
+- `public/_headers`: production security headers; `Cache-Control: no-transform` prevents Cloudflare from injecting analytics into responses.
 - `public/social-card.png`: social sharing image.
 
 ## Deployment
