@@ -1,0 +1,72 @@
+"""Dependency-free checks for the publishable static site."""
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit, unquote
+import json
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+PUBLIC = ROOT / "public"
+
+
+class Document(HTMLParser):
+    def __init__(self, source):
+        super().__init__(convert_charrefs=True)
+        self.ids = set()
+        self.links = []
+        self.tags = []
+        self.lang = None
+        self.meta = {}
+        self.feed(source)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        self.tags.append(tag)
+        if tag == "html":
+            self.lang = attrs.get("lang")
+        if "id" in attrs:
+            assert attrs["id"] not in self.ids, f"Duplicate ID: {attrs['id']}"
+            self.ids.add(attrs["id"])
+        for name in ("href", "src"):
+            if name in attrs:
+                self.links.append(attrs[name])
+        if tag == "meta":
+            self.meta[attrs.get("name", attrs.get("property"))] = attrs.get("content")
+
+
+def check():
+    documents = {p: Document(p.read_text()) for p in PUBLIC.glob("*.html")}
+    for path, doc in documents.items():
+        assert doc.lang == "en", f"Missing language: {path.name}"
+        for tag in ("title", "main", "h1"):
+            assert doc.tags.count(tag) == 1, f"Expected one {tag}: {path.name}"
+        assert doc.meta.get("viewport"), f"Missing viewport: {path.name}"
+        assert "script" not in doc.tags, "This static site should not need JavaScript"
+        for link in doc.links:
+            url = urlsplit(link)
+            assert url.scheme in ("", "https"), f"Unexpected URL scheme: {link}"
+            if url.scheme or url.netloc:
+                continue
+            target = PUBLIC / unquote(url.path.lstrip("/")) if url.path else path
+            if target.is_dir():
+                target = target / "index.html"
+            assert target.is_file(), f"Missing asset: {link} in {path.name}"
+            if url.fragment:
+                assert url.fragment in documents[target].ids, f"Broken anchor: {link}"
+    home = documents[PUBLIC / "index.html"]
+    for name in ("description", "og:title", "og:description", "og:image", "og:url"):
+        assert home.meta.get(name), f"Missing metadata: {name}"
+    assert home.meta["og:url"] == "https://gaskin-robbins.net/"
+    assert (PUBLIC / "social-card.png").is_file()
+    config = json.loads((ROOT / "wrangler.jsonc").read_text())
+    assert config["routes"] == [{"pattern": "gaskin-robbins.net", "custom_domain": True}]
+    assert config["assets"]["not_found_handling"] == "404-page"
+    headers = (PUBLIC / "_headers").read_text()
+    assert "frame-ancestors 'none'" in headers and "X-Content-Type-Options: nosniff" in headers
+    sitemap = ET.parse(PUBLIC / "sitemap.xml")
+    assert sitemap.find(".//{*}loc").text == "https://gaskin-robbins.net/"
+    print(f"Site checks passed: {len(documents)} HTML documents, local links, metadata, sitemap, and deployment scope.")
+
+
+if __name__ == "__main__":
+    check()
