@@ -55,7 +55,7 @@ def main():
     ]
     story += entry("Booz Allen Hamilton", "Jun 2022 – Present", "Associate · Digital Engineering &amp; MBSE", "Model-based systems engineering, architecture modeling, requirements and interface documentation, and engineering-tool integration.")
     story += entry("University of Virginia", "Nov 2021 – May 2022", "Graduate Research Assistant · Risk &amp; Decision Analysis", "Microelectronics supply-chain risk and countermeasures; model-based systems engineering for collaborative, risk-informed decision-making.")
-    story += entry("National Geospatial-Intelligence Agency", "Sep 2019 – Aug 2021", "Lead Systems Engineer · Enterprise Requirements", "Enterprise requirements and architecture, stakeholder needs, team leadership, and model-based engineering practices.")
+    story += entry("Department of Defense", "Sep 2019 – Aug 2021", "Lead Systems Engineer · Enterprise Requirements", "Enterprise requirements and architecture, stakeholder needs, team leadership, and model-based engineering practices.")
     story += entry("General Atomics Aeronautical Systems", "Jun – Aug 2018", "Program Management Intern · International Programs", "Manufacturing workflow analysis, vendor coordination, and engineering support for production schedules.")
     story += [
         p("EDUCATION", "section"),
