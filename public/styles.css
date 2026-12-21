@@ -20,7 +20,9 @@ a:hover{color:#a64b2d}.not-found{padding-block:56px}.site-footer{font-size:11px}
   a:hover{color:#f3bb97}
   .skip-link,.skip-link:hover{color:var(--paper)}
   .button:hover{background:#eba17c;border-color:#eba17c;color:#19251d}
-  .nav-github,.project-source,.round-link{border-color:var(--line)}
+  .project-source{border-color:var(--line)}
+  .nav-github,.round-link{border-color:#788b70}
+  .about-copy h2 em{color:var(--muted)}
   .hero-art,.house-visual{background:#26382a}
   .art-topline{color:#c3cfb9}
   .art-bottomline{border-color:#46583f}
