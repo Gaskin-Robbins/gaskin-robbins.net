@@ -57,14 +57,35 @@ def check():
     for name in ("description", "og:title", "og:description", "og:image", "og:url"):
         assert home.meta.get(name), f"Missing metadata: {name}"
     assert home.meta["og:url"] == "https://gaskin-robbins.net/"
+    assert not any(
+        urlsplit(link).netloc in ("", "gaskin-robbins.net") and
+        urlsplit(link).path in ("/apps", "/apps/", "/apps.html")
+        for link in home.links
+    ), "The apps index must not appear on the public homepage"
+    apps = documents[PUBLIC / "apps.html"]
+    assert apps.meta.get("robots") == "noindex, nofollow"
+    hosts = (
+        "gaskin-robbins.net",
+        *(f"{name}.gaskin-robbins.net" for name in (
+            "guest", "ntfy", "home", "health", "plants", "baby", "nutrition", "workout",
+            "finance", "uptime", "adguard", "vantage", "cron", "terminal", "books",
+            "comics", "restart", "qbittorrent", "prowlarr", "sonarr",
+        )),
+    )
+    assert [link for link in apps.links if urlsplit(link).scheme] == [
+        f"https://{host}" for host in hosts
+    ], "The apps index must list the complete household inventory"
     assert (PUBLIC / "social-card.png").is_file()
     config = json.loads((ROOT / "wrangler.jsonc").read_text())
     assert config["routes"] == [{"pattern": "gaskin-robbins.net", "custom_domain": True}]
+    assert config["workers_dev"] is False and config["preview_urls"] is False
     assert config["assets"]["not_found_handling"] == "404-page"
     headers = (PUBLIC / "_headers").read_text()
     assert "frame-ancestors 'none'" in headers and "X-Content-Type-Options: nosniff" in headers
+    assert "/apps*\n  X-Robots-Tag: noindex, nofollow" in headers
     sitemap = ET.parse(PUBLIC / "sitemap.xml")
     assert sitemap.find(".//{*}loc").text == "https://gaskin-robbins.net/"
+    assert all(not urlsplit(loc.text).path.startswith("/apps") for loc in sitemap.findall(".//{*}loc"))
     print(f"Site checks passed: {len(documents)} HTML documents, local links, metadata, sitemap, and deployment scope.")
 
 
