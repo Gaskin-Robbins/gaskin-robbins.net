@@ -2,7 +2,7 @@
 
 Andrew's personal homepage: aerospace and systems engineering background, a century-old smart-home project, retro gaming interests, public projects, build notes, and a selected public résumé. Plain HTML, CSS, and an original inline SVG illustration. No JavaScript, tracking, external fonts, framework, or build step.
 
-The homepage and 404 page automatically follow the device’s light/dark appearance setting using CSS `prefers-color-scheme`. Browser theme colors match both palettes; no JavaScript or saved tracking state is needed.
+The site automatically follows the device’s light/dark appearance setting using CSS `prefers-color-scheme`. Browser theme colors match both palettes; no JavaScript or saved tracking state is needed.
 
 ## Local development
 
@@ -12,7 +12,7 @@ Requires Python 3.10+; no dependencies to install:
 python3 -m http.server 8080 --bind 127.0.0.1 --directory public
 ```
 
-Open http://127.0.0.1:8080. This simple local server does not apply Cloudflare's `_headers` or production 404 routing.
+Open http://127.0.0.1:8080. For the subdomain index, open http://127.0.0.1:8080/apps.html, or use authenticated or local Wrangler to preview the production-style `/apps` route. The simple Python server does not apply Cloudflare's `_headers` or production routing. Local previews do not enforce Cloudflare Access.
 
 ## Check
 
@@ -25,6 +25,7 @@ The dependency-free check validates local links/assets, document landmarks, meta
 ## Edit
 
 - `public/index.html`: profile copy, project links, build notes, and selected professional experience. Biography comes from Andrew; professional history comes from his supplied résumé. Do not infer unlisted hardware, employers, project outcomes, or game preferences.
+- `public/apps.html`: household subdomain index at `/apps`. Cloudflare Access restricts the route to house owners using Google SSO. Keep it out of public navigation and the sitemap.
 - Use **Department of Defense** for Andrew’s September 2019–August 2021 experience in both the page and public PDF, as requested; do not substitute a more specific agency name.
 - `public/styles.css`: responsive layout and reduced-motion behavior.
 - `public/_headers`: production security headers; `Cache-Control: no-transform` prevents Cloudflare from injecting analytics into responses.
