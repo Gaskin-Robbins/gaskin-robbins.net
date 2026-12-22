@@ -69,7 +69,7 @@ def check():
         *(f"{name}.gaskin-robbins.net" for name in (
             "guest", "ntfy", "home", "health", "plants", "baby", "nutrition", "workout",
             "finance", "uptime", "adguard", "vantage", "cron", "terminal", "books",
-            "comics", "restart", "qbittorrent", "prowlarr", "sonarr",
+            "comics", "restart", "qbittorrent", "prowlarr", "sonarr", "radarr",
         )),
     )
     assert [link for link in apps.links if urlsplit(link).scheme] == [
