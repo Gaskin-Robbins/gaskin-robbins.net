@@ -78,11 +78,11 @@ def check():
     assert (PUBLIC / "social-card.png").is_file()
     config = json.loads((ROOT / "wrangler.jsonc").read_text())
     assert config["routes"] == [{"pattern": "gaskin-robbins.net", "custom_domain": True}]
+    assert config["workers_dev"] is False and config["preview_urls"] is False
     assert config["assets"]["not_found_handling"] == "404-page"
     headers = (PUBLIC / "_headers").read_text()
     assert "frame-ancestors 'none'" in headers and "X-Content-Type-Options: nosniff" in headers
     assert "/apps*\n  X-Robots-Tag: noindex, nofollow" in headers
-    assert "Disallow: /apps" in (PUBLIC / "robots.txt").read_text().splitlines()
     sitemap = ET.parse(PUBLIC / "sitemap.xml")
     assert sitemap.find(".//{*}loc").text == "https://gaskin-robbins.net/"
     assert all(not urlsplit(loc.text).path.startswith("/apps") for loc in sitemap.findall(".//{*}loc"))
