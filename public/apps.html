@@ -28,9 +28,9 @@
         <h2 id="public-title">Public / App Auth</h2>
         <p>Open to the web. Some services have their own sign-in.</p>
         <ul class="apps-grid" role="list">
-          <li><a href="https://gaskin-robbins.net">Personal homepage<span aria-hidden="true">↗</span></a><p>Andrew’s public site</p></li>
-          <li><a href="https://guest.gaskin-robbins.net">House guest homepage<span aria-hidden="true">↗</span></a><p>Guest guide and house information</p></li>
-          <li><a href="https://ntfy.gaskin-robbins.net">ntfy<span aria-hidden="true">↗</span></a><p>Push alerts · native sign-in</p></li>
+          <li><a href="https://gaskin-robbins.net">Personal homepage<span aria-hidden="true">↗</span></a><p>Andrew’s public site</p><span class="apps-host">Cloudflare Workers</span></li>
+          <li><a href="https://guest.gaskin-robbins.net">House guest homepage<span aria-hidden="true">↗</span></a><p>Guest guide and house information</p><span class="apps-host">Raspberry Pi</span></li>
+          <li><a href="https://ntfy.gaskin-robbins.net">ntfy<span aria-hidden="true">↗</span></a><p>Push alerts · native sign-in</p><span class="apps-host">Raspberry Pi</span></li>
         </ul>
       </section>
 
@@ -38,12 +38,12 @@
         <h2 id="access-title">Cloudflare Access</h2>
         <p>Sign in with Google through Cloudflare Access.</p>
         <ul class="apps-grid" role="list">
-          <li><a href="https://home.gaskin-robbins.net">House Homepage<span aria-hidden="true">↗</span></a><p>Owner dashboard and home controls</p></li>
-          <li><a href="https://health.gaskin-robbins.net">Healthchecks<span aria-hidden="true">↗</span></a><p>Scheduled job monitoring</p></li>
-          <li><a href="https://plants.gaskin-robbins.net">HortusFox<span aria-hidden="true">↗</span></a><p>Plant care and tracking</p></li>
-          <li><a href="https://baby.gaskin-robbins.net">Baby Buddy<span aria-hidden="true">↗</span></a><p>Baby care tracking</p></li>
-          <li><a href="https://nutrition.gaskin-robbins.net">NutriTrace<span aria-hidden="true">↗</span></a><p>Nutrition tracking</p></li>
-          <li><a href="https://workout.gaskin-robbins.net">wger<span aria-hidden="true">↗</span></a><p>Training and workout logs</p></li>
+          <li><a href="https://home.gaskin-robbins.net">House Homepage<span aria-hidden="true">↗</span></a><p>Owner dashboard and home controls</p><span class="apps-host">Raspberry Pi</span></li>
+          <li><a href="https://health.gaskin-robbins.net">Healthchecks<span aria-hidden="true">↗</span></a><p>Scheduled job monitoring</p><span class="apps-host">Raspberry Pi</span></li>
+          <li><a href="https://plants.gaskin-robbins.net">HortusFox<span aria-hidden="true">↗</span></a><p>Plant care and tracking</p><span class="apps-host">Raspberry Pi</span></li>
+          <li><a href="https://baby.gaskin-robbins.net">Baby Buddy<span aria-hidden="true">↗</span></a><p>Baby care tracking</p><span class="apps-host">Raspberry Pi</span></li>
+          <li><a href="https://nutrition.gaskin-robbins.net">NutriTrace<span aria-hidden="true">↗</span></a><p>Nutrition tracking</p><span class="apps-host">Raspberry Pi</span></li>
+          <li><a href="https://workout.gaskin-robbins.net">wger<span aria-hidden="true">↗</span></a><p>Training and workout logs</p><span class="apps-host">Windows desktop</span></li>
         </ul>
       </section>
 
@@ -51,20 +51,20 @@
         <h2 id="tailnet-title">Tailnet-only</h2>
         <p>Connect to the household Tailscale network before opening these links.</p>
         <ul class="apps-grid" role="list">
-          <li><a href="https://finance.gaskin-robbins.net">Home Finance<span aria-hidden="true">↗</span></a><p>Household finances</p></li>
-          <li><a href="https://uptime.gaskin-robbins.net">Uptime Kuma<span aria-hidden="true">↗</span></a><p>Service uptime monitoring</p></li>
-          <li><a href="https://adguard.gaskin-robbins.net">AdGuard Home<span aria-hidden="true">↗</span></a><p>Network-wide DNS filtering</p></li>
-          <li><a href="https://vantage.gaskin-robbins.net">Homelab Vantage<span aria-hidden="true">↗</span></a><p>Homelab dashboard</p></li>
-          <li><a href="https://cron.gaskin-robbins.net">Cronicle<span aria-hidden="true">↗</span></a><p>Job scheduling and logs</p></li>
-          <li><a href="https://terminal.gaskin-robbins.net">WeTTY<span aria-hidden="true">↗</span></a><p>Browser terminal</p></li>
-          <li><a href="https://books.gaskin-robbins.net">Book Bounty<span aria-hidden="true">↗</span></a><p>Book requests</p></li>
-          <li><a href="https://chaptarr.gaskin-robbins.net">Chaptarr<span aria-hidden="true">↗</span></a><p>Book and audiobook library management</p></li>
-          <li><a href="https://comics.gaskin-robbins.net">Mylar3<span aria-hidden="true">↗</span></a><p>Comics management</p></li>
-          <li><a href="https://restart.gaskin-robbins.net">Desktop Control<span aria-hidden="true">↗</span></a><p>Remote desktop power controls</p></li>
-          <li><a href="https://qbittorrent.gaskin-robbins.net">qBittorrent<span aria-hidden="true">↗</span></a><p>Torrent client</p></li>
-          <li><a href="https://prowlarr.gaskin-robbins.net">Prowlarr<span aria-hidden="true">↗</span></a><p>Media indexer management</p></li>
-          <li><a href="https://sonarr.gaskin-robbins.net">Sonarr<span aria-hidden="true">↗</span></a><p>TV series library management</p></li>
-          <li><a href="https://radarr.gaskin-robbins.net">Radarr<span aria-hidden="true">↗</span></a><p>Movie library management</p></li>
+          <li><a href="https://finance.gaskin-robbins.net">Home Finance<span aria-hidden="true">↗</span></a><p>Household finances</p><span class="apps-host">Raspberry Pi</span></li>
+          <li><a href="https://uptime.gaskin-robbins.net">Uptime Kuma<span aria-hidden="true">↗</span></a><p>Service uptime monitoring</p><span class="apps-host">Raspberry Pi</span></li>
+          <li><a href="https://adguard.gaskin-robbins.net">AdGuard Home<span aria-hidden="true">↗</span></a><p>Network-wide DNS filtering</p><span class="apps-host">Raspberry Pi</span></li>
+          <li><a href="https://vantage.gaskin-robbins.net">Homelab Vantage<span aria-hidden="true">↗</span></a><p>Homelab dashboard</p><span class="apps-host">Raspberry Pi</span></li>
+          <li><a href="https://cron.gaskin-robbins.net">Cronicle<span aria-hidden="true">↗</span></a><p>Job scheduling and logs</p><span class="apps-host">Raspberry Pi</span></li>
+          <li><a href="https://terminal.gaskin-robbins.net">WeTTY<span aria-hidden="true">↗</span></a><p>Browser terminal</p><span class="apps-host">Raspberry Pi</span></li>
+          <li><a href="https://books.gaskin-robbins.net">Book Bounty<span aria-hidden="true">↗</span></a><p>Book requests</p><span class="apps-host">Windows desktop</span></li>
+          <li><a href="https://chaptarr.gaskin-robbins.net">Chaptarr<span aria-hidden="true">↗</span></a><p>Book and audiobook library management</p><span class="apps-host">Windows desktop</span></li>
+          <li><a href="https://comics.gaskin-robbins.net">Mylar3<span aria-hidden="true">↗</span></a><p>Comics management</p><span class="apps-host">Windows desktop</span></li>
+          <li><a href="https://restart.gaskin-robbins.net">Desktop Control<span aria-hidden="true">↗</span></a><p>Remote desktop power controls</p><span class="apps-host">Raspberry Pi</span></li>
+          <li><a href="https://qbittorrent.gaskin-robbins.net">qBittorrent<span aria-hidden="true">↗</span></a><p>Torrent client</p><span class="apps-host">Windows desktop</span></li>
+          <li><a href="https://prowlarr.gaskin-robbins.net">Prowlarr<span aria-hidden="true">↗</span></a><p>Media indexer management</p><span class="apps-host">Windows desktop</span></li>
+          <li><a href="https://sonarr.gaskin-robbins.net">Sonarr<span aria-hidden="true">↗</span></a><p>TV series library management</p><span class="apps-host">Windows desktop</span></li>
+          <li><a href="https://radarr.gaskin-robbins.net">Radarr<span aria-hidden="true">↗</span></a><p>Movie library management</p><span class="apps-host">Windows desktop</span></li>
         </ul>
       </section>
     </main>
