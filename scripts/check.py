@@ -17,6 +17,9 @@ class Document(HTMLParser):
         self.tags = []
         self.lang = None
         self.meta = {}
+        self.app_hosts = []
+        self._item_link = None
+        self._host_text = None
         self.feed(source)
 
     def handle_starttag(self, tag, attrs):
@@ -32,6 +35,23 @@ class Document(HTMLParser):
                 self.links.append(attrs[name])
         if tag == "meta":
             self.meta[attrs.get("name", attrs.get("property"))] = attrs.get("content")
+        if tag == "li":
+            self._item_link = None
+        if tag == "a":
+            self._item_link = attrs.get("href")
+        if tag == "span" and "apps-host" in attrs.get("class", "").split():
+            self._host_text = []
+
+    def handle_data(self, data):
+        if self._host_text is not None:
+            self._host_text.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "span" and self._host_text is not None:
+            self.app_hosts.append((self._item_link, "".join(self._host_text).strip()))
+            self._host_text = None
+        if tag == "li":
+            self._item_link = None
 
 
 def check():
@@ -75,6 +95,13 @@ def check():
     assert [link for link in apps.links if urlsplit(link).scheme] == [
         f"https://{host}" for host in hosts
     ], "The apps index must list the complete household inventory"
+    windows_apps = {"workout", "books", "chaptarr", "comics", "qbittorrent", "prowlarr", "sonarr", "radarr"}
+    expected_app_hosts = [("https://gaskin-robbins.net", "Cloudflare Workers")]
+    expected_app_hosts.extend(
+        (f"https://{host}", "Windows desktop" if host.split(".")[0] in windows_apps else "Raspberry Pi")
+        for host in hosts[1:]
+    )
+    assert apps.app_hosts == expected_app_hosts, "Every app must display its correct host"
     assert (PUBLIC / "social-card.png").is_file()
     config = json.loads((ROOT / "wrangler.jsonc").read_text())
     assert config["routes"] == [{"pattern": "gaskin-robbins.net", "custom_domain": True}]
