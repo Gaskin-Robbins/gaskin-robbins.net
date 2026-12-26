@@ -91,6 +91,7 @@ def check():
             "guest", "ntfy", "id", "home", "health", "plants", "baby", "nutrition", "workout",
             "finance", "ghostfolio", "uptime", "adguard", "vantage", "cron", "terminal", "books",
             "chaptarr", "lyarr", "comics", "restart", "qbittorrent", "prowlarr", "sonarr", "radarr",
+            "jellyfin",
         )),
     )
     assert [link for link in apps.links if urlsplit(link).scheme] == [
@@ -98,7 +99,7 @@ def check():
     ], "The apps index must list the complete household inventory"
     windows_apps = {
         "workout", "ghostfolio", "books", "chaptarr", "lyarr", "comics",
-        "qbittorrent", "prowlarr", "sonarr", "radarr",
+        "qbittorrent", "prowlarr", "sonarr", "radarr", "jellyfin",
     }
     expected_app_hosts = [("https://gaskin-robbins.net", "Cloudflare Workers")]
     expected_app_hosts.extend(
