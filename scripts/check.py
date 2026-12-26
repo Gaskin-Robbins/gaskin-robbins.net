@@ -77,6 +77,7 @@ def check():
     for name in ("description", "og:title", "og:description", "og:image", "og:url"):
         assert home.meta.get(name), f"Missing metadata: {name}"
     assert home.meta["og:url"] == "https://gaskin-robbins.net/"
+    assert "https://github.com/Gaskin-Robbins/Lyarr" in home.links, "Missing public Lyarr repository link"
     assert not any(
         urlsplit(link).netloc in ("", "gaskin-robbins.net") and
         urlsplit(link).path in ("/apps", "/apps/", "/apps.html")
