@@ -89,14 +89,14 @@ def check():
         *(f"{name}.gaskin-robbins.net" for name in (
             "guest", "ntfy", "id", "home", "health", "plants", "baby", "nutrition", "workout",
             "finance", "ghostfolio", "uptime", "adguard", "vantage", "cron", "terminal", "books",
-            "chaptarr", "comics", "restart", "qbittorrent", "prowlarr", "sonarr", "radarr",
+            "chaptarr", "lyarr", "comics", "restart", "qbittorrent", "prowlarr", "sonarr", "radarr",
         )),
     )
     assert [link for link in apps.links if urlsplit(link).scheme] == [
         f"https://{host}" for host in hosts
     ], "The apps index must list the complete household inventory"
     windows_apps = {
-        "workout", "ghostfolio", "books", "chaptarr", "comics",
+        "workout", "ghostfolio", "books", "chaptarr", "lyarr", "comics",
         "qbittorrent", "prowlarr", "sonarr", "radarr",
     }
     expected_app_hosts = [("https://gaskin-robbins.net", "Cloudflare Workers")]
