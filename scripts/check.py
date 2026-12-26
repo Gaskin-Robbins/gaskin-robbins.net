@@ -77,6 +77,7 @@ def check():
     for name in ("description", "og:title", "og:description", "og:image", "og:url"):
         assert home.meta.get(name), f"Missing metadata: {name}"
     assert home.meta["og:url"] == "https://gaskin-robbins.net/"
+    assert "https://github.com/Gaskin-Robbins/Lyarr" in home.links, "Missing public Lyarr repository link"
     assert not any(
         urlsplit(link).netloc in ("", "gaskin-robbins.net") and
         urlsplit(link).path in ("/apps", "/apps/", "/apps.html")
@@ -89,15 +90,16 @@ def check():
         *(f"{name}.gaskin-robbins.net" for name in (
             "guest", "ntfy", "id", "home", "health", "plants", "baby", "nutrition", "workout",
             "finance", "ghostfolio", "uptime", "adguard", "vantage", "cron", "terminal", "books",
-            "chaptarr", "comics", "restart", "qbittorrent", "prowlarr", "sonarr", "radarr",
+            "chaptarr", "lyarr", "comics", "restart", "qbittorrent", "prowlarr", "sonarr", "radarr",
+            "jellyfin",
         )),
     )
     assert [link for link in apps.links if urlsplit(link).scheme] == [
         f"https://{host}" for host in hosts
     ], "The apps index must list the complete household inventory"
     windows_apps = {
-        "workout", "ghostfolio", "books", "chaptarr", "comics",
-        "qbittorrent", "prowlarr", "sonarr", "radarr",
+        "workout", "ghostfolio", "books", "chaptarr", "lyarr", "comics",
+        "qbittorrent", "prowlarr", "sonarr", "radarr", "jellyfin",
     }
     expected_app_hosts = [("https://gaskin-robbins.net", "Cloudflare Workers")]
     expected_app_hosts.extend(
