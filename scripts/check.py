@@ -89,6 +89,7 @@ def check():
         "gaskin-robbins.net",
         *(f"{name}.gaskin-robbins.net" for name in (
             "guest", "ntfy", "id", "home", "health", "plants", "baby", "nutrition", "workout",
+            "wiki",
             "finance", "ghostfolio", "uptime", "adguard", "vantage", "cron", "terminal", "books",
             "chaptarr", "lyarr", "comics", "restart", "qbittorrent", "prowlarr", "sonarr", "radarr",
             "jellyfin",
@@ -101,11 +102,12 @@ def check():
         "workout", "ghostfolio", "books", "chaptarr", "lyarr", "comics",
         "qbittorrent", "prowlarr", "sonarr", "radarr", "jellyfin",
     }
-    expected_app_hosts = [("https://gaskin-robbins.net", "Cloudflare Workers")]
-    expected_app_hosts.extend(
-        (f"https://{host}", "Windows desktop" if host.split(".")[0] in windows_apps else "Raspberry Pi")
-        for host in hosts[1:]
-    )
+    workers_hosts = {"gaskin-robbins.net", "wiki.gaskin-robbins.net"}
+    expected_app_hosts = [
+        (f"https://{host}", "Cloudflare Workers" if host in workers_hosts else
+         "Windows desktop" if host.split(".")[0] in windows_apps else "Raspberry Pi")
+        for host in hosts
+    ]
     assert apps.app_hosts == expected_app_hosts, "Every app must display its correct host"
     assert (PUBLIC / "social-card.png").is_file()
     config = json.loads((ROOT / "wrangler.jsonc").read_text())
