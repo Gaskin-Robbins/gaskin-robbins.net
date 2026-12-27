@@ -88,8 +88,8 @@ def check():
     hosts = (
         "gaskin-robbins.net",
         *(f"{name}.gaskin-robbins.net" for name in (
-            "guest", "ntfy", "id", "home", "health", "plants", "baby", "nutrition", "workout",
-            "wiki",
+            "guest", "ntfy", "id", "vtt", "home", "health", "plants", "baby", "nutrition",
+            "workout", "wiki",
             "finance", "ghostfolio", "uptime", "adguard", "vantage", "cron", "terminal", "books",
             "chaptarr", "lyarr", "comics", "restart", "qbittorrent", "prowlarr", "sonarr", "radarr",
             "jellyfin",
@@ -99,7 +99,7 @@ def check():
         f"https://{host}" for host in hosts
     ], "The apps index must list the complete household inventory"
     windows_apps = {
-        "workout", "ghostfolio", "books", "chaptarr", "lyarr", "comics",
+        "vtt", "workout", "ghostfolio", "books", "chaptarr", "lyarr", "comics",
         "qbittorrent", "prowlarr", "sonarr", "radarr", "jellyfin",
     }
     host_badges = {
