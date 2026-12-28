@@ -89,7 +89,7 @@ def check():
         "gaskin-robbins.net",
         *(f"{name}.gaskin-robbins.net" for name in (
             "guest", "ntfy", "id", "vtt", "home", "health", "plants", "baby", "nutrition",
-            "workout", "wiki", "fantasy",
+            "workout", "wiki", "fantasy", "body",
             "finance", "ghostfolio", "uptime", "adguard", "vantage", "cron", "terminal", "books",
             "chaptarr", "lyarr", "comics", "restart", "qbittorrent", "prowlarr", "sonarr", "radarr",
             "jellyfin",
